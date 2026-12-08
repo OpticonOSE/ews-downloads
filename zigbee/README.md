@@ -4,7 +4,7 @@ Reference setup tested on Ubuntu 24.04 LTS in a bridged VMware VM. [EWS Zigbee](
 
 ## Requirements
 
-Use a stable LAN IPv4 address. Allow TCP `443` from the browser to the VM and TCP `1002` (or the configured port) from the VM to the base station. Image pulls require access to GHCR and Docker Hub.
+Use a stable LAN IPv4 address. Allow TCP `443` from the browser to the VM and TCP `1002` (or the configured port) from the VM to the base station. Image pulls require access to GHCR and Docker Hub. Have a Zigbee base station and a compatible label ready to verify an update.
 
 Install Docker Engine and Compose v2 on a fresh Ubuntu VM.
 
@@ -16,23 +16,32 @@ sudo systemctl enable --now docker
 
 ## Start EWS
 
+Caddy serves HTTPS on the VM's LAN IP and forwards browser requests to EWS over HTTP on the Compose network. It uses `EWS_IP` to bind port `443` and issue a certificate for that address using its local CA.
+
 On Ubuntu, run `ip -br -4 addr show scope global` to find the VM's LAN IPv4 address. Use the address on the interface connected to your LAN, skip Docker interfaces such as `docker0`, and omit the prefix length (for example, `/24`).
 
-Copy the `zigbee/` folder to the VM and open a terminal in it. Replace the example address `192.168.1.25` below with the LAN IPv4 address from the command above, then run the block.
+Copy the entire `zigbee/` folder to the VM and open a terminal in it. Replace the example address `192.168.1.25` below with the LAN IPv4 address from the command above, then run the block.
 
 ```sh
 printf 'EWS_IP=192.168.1.25\n' > .env
 sudo docker compose up -d
+```
+
+If Compose reports `cannot assign requested address`, check that `EWS_IP` matches the VM's LAN address.
+
+Once Caddy has started, export its root certificate.
+
+```sh
 sudo docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./ews-poc-ca.crt
 ```
 
-If needed, retry the certificate copy after a few seconds. Transfer `ews-poc-ca.crt` securely and trust it as a root CA on the browser device. Open `https://<EWS_IP>`, sign in with `ADMIN` / `ADMIN`, and create a permanent administrator when prompted.
+If needed, retry the copy after a few seconds. Transfer `ews-poc-ca.crt` securely and import it as a trusted root CA on the browser device so it accepts Caddy's certificate. Open `https://<EWS_IP>`, sign in with `ADMIN` / `ADMIN`, and create a permanent administrator when prompted.
 
 Use **Base Stations → Manually add Base Station** to enter the model, IP and TCP port. For EBS-50 on port `1002`, enable **Allow Remote Connections** (EBS-4x mode). Verify the setup by updating one label.
 
 ## Storage and settings
 
-`ews-init` seeds the demo data. Caddy serves HTTPS on `443` and forwards traffic to EWS on `8080`. Back up `ews_data` for CSV/SQLite, settings, templates and activation data, and `caddy_data` for the local CA. Keep any separate license file on persistent storage. `docker compose down` keeps the volumes. Adding `-v` deletes them.
+`ews-init` seeds the demo data. Back up `ews_data` for CSV/SQLite, settings, templates and activation data, and `caddy_data` for the local CA. Keep any separate license file on persistent storage. `docker compose down` keeps the volumes. Adding `-v` deletes them.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |

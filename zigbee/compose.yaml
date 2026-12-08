@@ -19,7 +19,7 @@ services:
         if [ ! -e /home/ews-data/Output/dbase.csv ]; then
           install -o 1654 -g 1654 -m 0640 /opt/ews-starter/products.csv /home/ews-data/Output/dbase.csv
         fi
-        # Prefer the EBS-50 versions when seeding an empty template slot.
+        # Seed missing templates from the examples first, then use the image defaults.
         for template in /opt/ews-poc-templates/*.xml /opt/ews-starter/Templates/*.xml; do
           [ -f "$$template" ] || continue
           target="/home/ews-data/Templates/$${template##*/}"
