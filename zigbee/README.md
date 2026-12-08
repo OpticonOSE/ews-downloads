@@ -1,6 +1,6 @@
 # EWS Zigbee Docker quickstart
 
-Reference setup tested on Ubuntu 24.04 LTS in a bridged VMware VM. This example uses [EWS Zigbee](https://github.com/orgs/OpticonOSE/packages/container/package/ews-zigbee) on Linux AMD64 or ARM64, with EBS-50 templates in Bitstream Vera Sans.
+Reference setup tested on Ubuntu 24.04 LTS in a bridged VMware VM. [EWS Zigbee](https://github.com/orgs/OpticonOSE/packages/container/package/ews-zigbee) supports Linux AMD64 and ARM64. The example templates use Bitstream Vera Sans.
 
 ## Requirements
 
