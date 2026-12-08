@@ -41,7 +41,7 @@ Use **Base Stations → Manually add Base Station** to enter the model, IP and T
 
 ## Storage and settings
 
-`ews-init` seeds the demo data. Back up `ews_data` for CSV/SQLite, settings, templates and activation data, and `caddy_data` for the local CA. Keep any separate license file on persistent storage. `docker compose down` keeps the volumes. Adding `-v` deletes them.
+`ews-init` loads the demo data. Back up both Docker volumes. `ews_data` holds CSV and SQLite data, settings, templates and activation data. `caddy_data` holds the local CA so browsers keep trusting HTTPS when you recreate Caddy. `docker compose down` keeps both volumes. Adding `-v` deletes them.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
