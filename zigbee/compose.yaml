@@ -51,7 +51,6 @@ services:
     depends_on:
       ews-init:
         condition: service_completed_successfully
-    # Keep the regular licensing profile. Caddy is the only web entry point.
     environment:
       EWS_PERSISTENT_DATA_DIR: /home/ews-data
       EWS_TLS_OFFLOAD: "true"
