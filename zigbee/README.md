@@ -1,6 +1,6 @@
 # EWS Zigbee Docker quickstart
 
-Reference setup tested on Ubuntu 24.04 LTS in a bridged VMware VM. This example uses [EWS Zigbee 1.0.2](https://github.com/orgs/OpticonOSE/packages/container/package/ews-zigbee) on Linux AMD64 or ARM64, with EBS-50 templates in Bitstream Vera Sans.
+Reference setup tested on Ubuntu 24.04 LTS in a bridged VMware VM. This example uses [EWS Zigbee](https://github.com/orgs/OpticonOSE/packages/container/package/ews-zigbee) on Linux AMD64 or ARM64, with EBS-50 templates in Bitstream Vera Sans.
 
 ## Requirements
 
@@ -35,7 +35,7 @@ Use **Base Stations → Manually add Base Station** to enter the model, IP and T
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `EWS_IP` in `.env` | Required | VM LAN IPv4 address. |
-| `EWS_IMAGE` in `.env` | `ghcr.io/opticonose/ews-zigbee:1.0.2` | Image override for EWS and `ews-init`. |
+| `EWS_IMAGE` in `.env` | Tag in [`compose.yaml`](compose.yaml) | Image override for EWS and `ews-init`. |
 | `EWS_PERSISTENT_DATA_DIR` | `/home/ews-data` | EWS data mount inside the container. |
 | `EWS_HTTP_PORT` | `8080` | Internal EWS HTTP port. |
 | `EWS_TLS_OFFLOAD` | `true` | HTTPS terminates at the reverse proxy. |

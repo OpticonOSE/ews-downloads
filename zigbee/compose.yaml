@@ -1,6 +1,6 @@
 name: ews-zigbee-poc
 
-x-ews-image: &ews-image ${EWS_IMAGE:-ghcr.io/opticonose/ews-zigbee:1.0.2}
+x-ews-image: &ews-image ${EWS_IMAGE:-ghcr.io/opticonose/ews-zigbee:1.0.4}
 
 # Set EWS_IP in .env to the Ubuntu VM's fixed LAN IPv4 address.
 # Caddy serves https://<EWS_IP> and EWS stays on the Compose network.
