@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EslLayoutInfo xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EslTemplate>
+    <Object>
+      <Rectangle>
+        <X>0</X>
+        <Y>0</Y>
+        <Width>960</Width>
+        <Height>120</Height>
+        <Color>2</Color>
+        <Size>0</Size>
+      </Rectangle>
+    </Object>
+    <Object>
+      <Text>
+        <X>0</X>
+        <Y>2</Y>
+        <Width>960</Width>
+        <Height>116</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>69</Size>
+          <Italic>0</Italic>
+          <Bold>1</Bold>
+        </Font>
+        <Content>Product not Available!</Content>
+        <Color>1</Color>
+        <Lines>0</Lines>
+        <HAlignment>center</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+      </Text>
+    </Object>
+    <Object>
+      <Text>
+        <X>64</X>
+        <Y>171</Y>
+        <Width>782</Width>
+        <Height>106</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>43</Size>
+          <Italic>0</Italic>
+          <Bold>1</Bold>
+        </Font>
+        <Content>ID: %ID%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>left</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+      </Text>
+    </Object>
+    <Object>
+      <Text>
+        <X>66</X>
+        <Y>350</Y>
+        <Width>787</Width>
+        <Height>107</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>69</Size>
+          <Italic>0</Italic>
+          <Bold>1</Bold>
+        </Font>
+        <Content>MAC: %MAC%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>left</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+        <ShrinkToFit>1</ShrinkToFit>
+      </Text>
+    </Object>
+    <Object>
+      <Barcode>
+        <X>242</X>
+        <Y>563</Y>
+        <Width>518</Width>
+        <Height>33</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>14</Size>
+          <Italic>0</Italic>
+          <Bold>0</Bold>
+        </Font>
+        <Content>%MAC%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>center</HAlignment>
+        <VAlignment>bottom</VAlignment>
+        <Rotation>0</Rotation>
+        <Type>10</Type>
+      </Barcode>
+    </Object>
+    <Variant>N</Variant>
+    <Name>Product_1</Name>
+    <Width>960</Width>
+    <Height>640</Height>
+  </EslTemplate>
+</EslLayoutInfo>

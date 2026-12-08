@@ -1,0 +1,12 @@
+{
+	auto_https disable_redirects
+	skip_install_trust
+	# IP-literal clients can omit TLS SNI. Use the VM IP for certificate selection.
+	default_sni {$EWS_IP}
+}
+
+# Use a local CA for the VM's LAN IP and renew its HTTPS certificate automatically.
+https://{$EWS_IP} {
+	tls internal
+	reverse_proxy ews:8080
+}

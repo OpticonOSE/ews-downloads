@@ -1,0 +1,81 @@
+name: ews-zigbee-poc
+
+x-ews-image: &ews-image ${EWS_IMAGE:-ghcr.io/opticonose/ews-zigbee:1.0.2}
+
+# Set EWS_IP in .env to the Ubuntu VM's fixed LAN IPv4 address.
+# Caddy serves https://<EWS_IP> and EWS stays on the Compose network.
+services:
+  ews-init:
+    image: *ews-image
+    # Prepare the data volume for the EWS image's UID/GID. This job exits after seeding.
+    user: "0:0"
+    network_mode: none
+    entrypoint: ["/bin/sh", "-eu", "-c"]
+    command:
+      - |
+        install -d -o 1654 -g 1654 -m 0750 /home/ews-data \
+          /home/ews-data/.home /home/ews-data/Output /home/ews-data/Templates \
+          /home/ews-data/Templates/Logos
+        if [ ! -e /home/ews-data/Output/dbase.csv ]; then
+          install -o 1654 -g 1654 -m 0640 /opt/ews-starter/products.csv /home/ews-data/Output/dbase.csv
+        fi
+        # Prefer the EBS-50 versions when seeding an empty template slot.
+        for template in /opt/ews-poc-templates/*.xml /opt/ews-starter/Templates/*.xml; do
+          [ -f "$$template" ] || continue
+          target="/home/ews-data/Templates/$${template##*/}"
+          if [ ! -e "$$target" ]; then
+            install -o 1654 -g 1654 -m 0640 "$$template" "$$target"
+          fi
+        done
+        for logo in /opt/ews-starter/Templates/Logos/*.gif; do
+          [ -f "$$logo" ] || continue
+          target="/home/ews-data/Templates/Logos/$${logo##*/}"
+          if [ ! -e "$$target" ]; then
+            install -o 1654 -g 1654 -m 0640 "$$logo" "$$target"
+          fi
+        done
+    volumes:
+      - ews_data:/home/ews-data
+      - type: bind
+        source: ./ebs50-templates
+        target: /opt/ews-poc-templates
+        read_only: true
+        bind:
+          create_host_path: false
+
+  ews:
+    image: *ews-image
+    restart: unless-stopped
+    logging:
+      driver: local
+    depends_on:
+      ews-init:
+        condition: service_completed_successfully
+    # Keep the regular licensing profile. Caddy is the only web entry point.
+    environment:
+      EWS_PERSISTENT_DATA_DIR: /home/ews-data
+      EWS_TLS_OFFLOAD: "true"
+      EWS_HTTP_PORT: "8080"
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    volumes:
+      - ews_data:/home/ews-data
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    logging:
+      driver: local
+    depends_on:
+      - ews
+    environment:
+      EWS_IP: "${EWS_IP:?Set EWS_IP to the Ubuntu VM's LAN IPv4 address}"
+    ports:
+      - "${EWS_IP}:443:443"
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      # Preserve the local CA so clients keep trusting it after a restart.
+      - caddy_data:/data
+
+volumes:
+  ews_data:
+  caddy_data:

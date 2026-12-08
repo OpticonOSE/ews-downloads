@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EslLayoutInfo xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EslTemplate>
+    <Object>
+      <Text>
+        <X>8</X>
+        <Y>109</Y>
+        <Width>117</Width>
+        <Height>55</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>32</Size>
+          <Italic>0</Italic>
+          <Bold>0</Bold>
+        </Font>
+        <Content>%5%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>center</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+        <ShrinkToFit>1</ShrinkToFit>
+      </Text>
+      <Comment>From price</Comment>
+    </Object>
+    <Object>
+      <Line>
+        <X>8</X>
+        <Y>109</Y>
+        <Width>114</Width>
+        <Height>52</Height>
+        <Size>3</Size>
+        <Color>0</Color>
+        <Rotation>90</Rotation>
+      </Line>
+      <Comment>Stripe</Comment>
+    </Object>
+    <Object>
+      <Text>
+        <X>0</X>
+        <Y>144</Y>
+        <Width>647</Width>
+        <Height>246</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>162</Size>
+          <Italic>0</Italic>
+          <Bold>1</Bold>
+        </Font>
+        <Content>%C%%6%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>center</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+        <ShrinkToFit>1</ShrinkToFit>
+      </Text>
+      <Comment>Sell price</Comment>
+    </Object>
+    <Object>
+      <Image>
+        <X>491</X>
+        <Y>107</Y>
+        <Width>151</Width>
+        <Height>64</Height>
+        <File>Logos\wipe_sale_large.gif</File>
+        <HAlignment>center</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+      </Image>
+      <Comment>Sales icon</Comment>
+    </Object>
+    <Object>
+      <Rectangle>
+        <X>0</X>
+        <Y>0</Y>
+        <Width>648</Width>
+        <Height>106</Height>
+        <Color>2</Color>
+        <Size>0</Size>
+      </Rectangle>
+    </Object>
+    <Object>
+      <Text>
+        <X>1</X>
+        <Y>1</Y>
+        <Width>646</Width>
+        <Height>104</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>42</Size>
+          <Italic>0</Italic>
+          <Bold>1</Bold>
+        </Font>
+        <Content>%3%</Content>
+        <Color>1</Color>
+        <Lines>0</Lines>
+        <HAlignment>center</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+        <ShrinkToFit>1</ShrinkToFit>
+      </Text>
+      <Comment>Description</Comment>
+    </Object>
+    <Object>
+      <Text>
+        <X>4</X>
+        <Y>430</Y>
+        <Width>150</Width>
+        <Height>43</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>28</Size>
+          <Italic>0</Italic>
+          <Bold>0</Bold>
+        </Font>
+        <Content>%8% %9%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>left</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+        <ShrinkToFit>1</ShrinkToFit>
+      </Text>
+      <Comment>Product info</Comment>
+    </Object>
+    <Object>
+      <Text>
+        <X>493</X>
+        <Y>430</Y>
+        <Width>150</Width>
+        <Height>43</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>28</Size>
+          <Italic>0</Italic>
+          <Bold>0</Bold>
+        </Font>
+        <Content>#%1%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>right</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+      </Text>
+      <Comment>Product ID</Comment>
+    </Object>
+    <Object>
+      <Barcode>
+        <X>220</X>
+        <Y>406</Y>
+        <Width>208</Width>
+        <Height>48</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>11</Size>
+          <Italic>0</Italic>
+          <Bold>0</Bold>
+        </Font>
+        <Content>%2%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>center</HAlignment>
+        <VAlignment>bottom</VAlignment>
+        <Rotation>0</Rotation>
+        <Type>0</Type>
+      </Barcode>
+      <Comment>Product barcode</Comment>
+    </Object>
+    <Object>
+      <Text>
+        <X>220</X>
+        <Y>453</Y>
+        <Width>208</Width>
+        <Height>24</Height>
+        <Font>
+          <Type>Bitstream Vera Sans</Type>
+          <Size>16</Size>
+          <Italic>0</Italic>
+          <Bold>0</Bold>
+        </Font>
+        <Content>%2%</Content>
+        <Color>0</Color>
+        <Lines>1</Lines>
+        <HAlignment>center</HAlignment>
+        <VAlignment>center</VAlignment>
+        <Rotation>0</Rotation>
+      </Text>
+      <Comment>Barcode text</Comment>
+    </Object>
+    <Variant>X</Variant>
+    <Name>Product_1</Name>
+    <Width>648</Width>
+    <Height>480</Height>
+  </EslTemplate>
+</EslLayoutInfo>
