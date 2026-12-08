@@ -37,7 +37,7 @@ services:
     volumes:
       - ews_data:/home/ews-data
       - type: bind
-        source: ./ebs50-templates
+        source: ./example-templates
         target: /opt/ews-poc-templates
         read_only: true
         bind:
