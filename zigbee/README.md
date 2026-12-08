@@ -18,7 +18,7 @@ sudo systemctl enable --now docker
 
 On Ubuntu, run `ip -br -4 addr show scope global` to find the VM's LAN IPv4 address. Use the address on the interface connected to your LAN, skip Docker interfaces such as `docker0`, and omit the prefix length (for example, `/24`).
 
-Copy the `zigbee/` folder to the VM. From that folder, replace the example IP with your LAN IPv4 address and run the following.
+Copy the `zigbee/` folder to the VM and open a terminal in it. Replace the example address `192.168.1.25` below with the LAN IPv4 address from the command above, then run the block.
 
 ```sh
 printf 'EWS_IP=192.168.1.25\n' > .env
