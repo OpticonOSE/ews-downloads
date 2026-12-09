@@ -4,7 +4,13 @@ Reference setup tested on Ubuntu 24.04 LTS in a bridged VMware VM. [EWS Zigbee](
 
 ## Requirements
 
-Use a stable LAN IPv4 address. Allow TCP `443` from the browser to the VM and TCP `1002` (or the configured port) from the VM to the base station. Image pulls require access to GHCR and Docker Hub. Have a Zigbee base station and a compatible label ready to verify an update.
+The VMware example uses bridged networking so the VM gets its own address on the same LAN as the base stations. This lets browsers reach the VM directly and allows LAN broadcast discovery from the VM when the network permits it. The EWS container uses a separate Docker network, so bridging the VM alone does not guarantee discovery from EWS.
+
+The quickstart adds the base station manually by IP. NAT or a routed VM network can also work if EWS can reach the base station on its configured TCP port (typically 1002) and browsers can reach the configured HTTPS endpoint on TCP 443. Allow outbound access to GHCR and Docker Hub for image pulls.
+
+Give the VM a stable IPv4 address, for example with a DHCP reservation. Set `EWS_IP` to that address. Caddy uses it for the HTTPS listener and certificate.
+
+Have a Zigbee base station and a compatible label ready to verify an update.
 
 Install Docker Engine and Compose v2 on a fresh Ubuntu VM.
 
@@ -29,13 +35,19 @@ sudo docker compose up -d
 
 If Compose reports `cannot assign requested address`, check that `EWS_IP` matches the VM's LAN address.
 
-Once Caddy has started, export its root certificate.
+### Optional browser trust for Caddy's local CA
+
+EWS starts independently of this step. Import Caddy's local root CA to let the browser verify the default HTTPS certificate and open EWS without a certificate warning. Skip the import if the browser already trusts the CA or if your HTTPS reverse proxy uses a certificate the browser already trusts.
 
 ```sh
 sudo docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./ews-poc-ca.crt
 ```
 
-If needed, retry the copy after a few seconds. Transfer `ews-poc-ca.crt` securely and import it as a trusted root CA on the browser device so it accepts Caddy's certificate. Open `https://<EWS_IP>`, sign in with `ADMIN` / `ADMIN`, and create a permanent administrator when prompted.
+If Caddy is still generating its CA, wait briefly and retry the copy. Transfer `ews-poc-ca.crt` over a trusted channel and import it as a trusted root on each computer that needs to open EWS with the default certificate.
+
+### Sign in
+
+Open `https://<EWS_IP>`, sign in with `ADMIN` / `ADMIN`, and create a permanent administrator when prompted.
 
 Use **Base Stations → Manually add Base Station** to enter the model, IP and TCP port. For EBS-50 on port `1002`, enable **Allow Remote Connections** (EBS-4x mode). Verify the setup by updating one label.
 
